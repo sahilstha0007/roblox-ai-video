@@ -1,0 +1,51 @@
+name: Render Roblox Video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render blocky-hero.mp4
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements.txt
+
+      - name: Render video
+        run: python3 src/render.py --out out/blocky-hero.mp4 --frames out/frames
+
+      - name: Check video
+        run: |
+          ls -lh out/blocky-hero.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/blocky-hero.mp4
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blocky-hero-video
+          path: out/blocky-hero.mp4
+          if-no-files-found: error
+          retention-days: 30
