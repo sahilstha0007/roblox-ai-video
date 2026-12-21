@@ -1,0 +1,8 @@
+{
+  "name": "brothers-10000",
+  "private": true,
+  "description": "Stick-figure money fable reel: Two brothers got $10,000. Only one retired (30-40s, 1080x1920).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

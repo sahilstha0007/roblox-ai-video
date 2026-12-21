@@ -1,0 +1,42 @@
+name: Render Brothers 10000
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "brothers-10000/**"
+      - ".github/workflows/render-brothers.yml"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python deps (audio mix only; voice take is committed)
+        run: pip install numpy scipy soundfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: ffmpeg + Chromium for Playwright
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          cd brothers-10000 && npm install && npx playwright install --with-deps chromium
+
+      - name: Render reel
+        working-directory: brothers-10000
+        run: bash render.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brothers-10000
+          path: brothers-10000/brothers-10000.mp4
+          retention-days: 30
