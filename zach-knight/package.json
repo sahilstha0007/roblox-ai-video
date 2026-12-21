@@ -1,0 +1,10 @@
+{
+  "name": "zach-knight",
+  "private": true,
+  "description": "Zack D Films style 3D what-if short: Could a knight's armour stop a modern bullet?",
+  "dependencies": {
+    "three": "0.169.0",
+    "playwright": "1.49.1",
+    "@fontsource/montserrat": "5.1.0"
+  }
+}

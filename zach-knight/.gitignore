@@ -1,0 +1,9 @@
+node_modules/
+stills/
+seg*.mp4
+seg*.log
+seg-list.txt
+silent.mp4
+*.mp4
+audio/vo_kokoro.wav
+audio/line_*.wav
