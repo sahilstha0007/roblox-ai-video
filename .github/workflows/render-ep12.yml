@@ -1,0 +1,42 @@
+name: Render ep12-card-trap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ep12-card-trap/**"
+      - ".github/workflows/render-ep12.yml"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python deps (audio mix only; voice take is committed)
+        run: pip install numpy scipy soundfile
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: ffmpeg + Chromium for Playwright
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          cd ep12-card-trap && npm install && npx playwright install --with-deps chromium
+
+      - name: Render reel
+        working-directory: ep12-card-trap
+        run: bash render.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep12-card-trap
+          path: ep12-card-trap/ep12_card_trap.mp4
+          retention-days: 30
