@@ -112,7 +112,7 @@ SHOTS.push({ start: 23.147, end: 28.44, tr: 'whip', draw(ctx, lt, t) {
   drawShop(ctx, 760, 1480, 380, 460, 'HOTEL', '#e8d9b8');
   ctx.fillStyle = '#8a5a34'; ctx.fillRect(430, 1380, 330, 26); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(430, 1380, 330, 26);
   ctx.fillRect(455, 1406, 24, 130); ctx.fillRect(712, 1406, 24, 130);
-  const back = kf(lt, [[3.2, 0], [4.4, 1, easeInOut]]);
+  const back = kf(lt, [[3.2, 0], [4.4, 1, easeOut]]);
   drawStick(ctx, C(HOTEL, { x: 770, y: 1560, s: 500, arms: { L: [1.2, -.5], R: [1.2, -.5] },
     face: { eyes: 'normal', mouth: 'frown', look: [-.7, .2] } }));
   drawStick(ctx, C(TOURIST, { x: 330, y: 1560, s: 520, arms: { L: [.35, -.15], R: [1.6, -.8] }, prop: back > .6 ? billInHand() : null,

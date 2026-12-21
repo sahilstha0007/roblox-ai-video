@@ -140,7 +140,7 @@ SHOTS.push({ start: 19.2, end: 23.76, tr: 'cut', draw(ctx, lt, t) {
 // S6 — fix the big bills, coffee stays (23.76–29.50)
 SHOTS.push({ start: 23.76, end: 29.5, tr: 'whip', draw(ctx, lt, t) {
   const cam = camAt(t); streetBG(ctx, t, cam); applyCam(ctx, cam, 1);
-  const shrink = kf(lt, [[.4, 1], [2.2, .45, easeInOut]]);
+  const shrink = kf(lt, [[.4, 1], [2.2, .45, easeOut]]);
   drawHouse(ctx, 300, 1500, 1.5 * shrink, '#d9b8a0');
   drawCup(ctx, 790, 1380, 2.0);
   text(ctx, 'BIG BILLS', 300, 1620, 52, '#e0392f', INK, 8, 'Poppins', 700);

@@ -91,7 +91,7 @@ SHOTS.push({ start: 18.56, end: 24.62, tr: 'whip', draw(ctx, lt, t) {
   const cam = camAt(t); streetBG(ctx, t, cam); applyCam(ctx, cam, 1);
   // cost bar crashing down (left)
   ctx.fillStyle = '#fbf8f2'; ctx.fillRect(120, 700, 360, 300); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.strokeRect(120, 700, 360, 300);
-  const drop = easeInOut(clamp((lt - .3) / 2.2));
+  const drop = ease(clamp((lt - .3) / 2.2));
   ctx.strokeStyle = '#e0392f'; ctx.lineWidth = 14; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(160, 740); ctx.lineTo(lerp(300, 440, drop), lerp(740, 950, drop * drop)); ctx.stroke();
   text(ctx, 'TRAINING $', 300, 1060, 48, '#221c22', null, 0, 'Poppins', 700);

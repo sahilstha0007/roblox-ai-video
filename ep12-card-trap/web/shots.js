@@ -51,7 +51,7 @@ const cardInHand = (c, k, h) => {
   if (k === 'R') {
     c.save(); c.translate(h[0], h[1]); c.rotate(-.2);
     rrect(c, -.16, -.1, .32, .2, .02); fillStroke(c, '#2f63c9', .012);
-    ctx.fillStyle = '#f2c94c'; c.fillStyle = '#f2c94c'; c.fillRect(-.13, -.06, .26, .035);
+    c.fillStyle = '#f2c94c'; c.fillRect(-.13, -.06, .26, .035);
     c.restore();
   }
 };

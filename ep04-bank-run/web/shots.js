@@ -80,7 +80,7 @@ SHOTS.push({ start: 9.45, end: 13.85, tr: 'cut', draw(ctx, lt, t) {
   ctx.fillStyle = '#6a6e73'; ctx.fillRect(290, 700, 500, 680); ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.strokeRect(290, 700, 500, 680);
   circle(ctx, 540, 1040, 150); ctx.strokeStyle = '#221c22'; ctx.lineWidth = 12; ctx.stroke();
   circle(ctx, 540, 1040, 34); fillStroke(ctx, '#f2c94c', 7);
-  const open = kf(lt, [[2.2, 0], [3.1, 1, easeInOut]]);
+  const open = kf(lt, [[2.2, 0], [3.1, 1, easeOut]]);
   ctx.fillStyle = '#3a3d40'; ctx.fillRect(540, 730 + open * 620, 220, 620 * (1 - open) + 30);
   if (open > .3) { ctx.save(); ctx.globalAlpha = open; drawCoin(ctx, 640, 1250, 34); drawCoin(ctx, 700, 1310, 30); drawCoin(ctx, 590, 1320, 28); ctx.restore(); }
   popText(ctx, 'ON PAPER: $1000', 540, 450, 76, .2, lt, '#fff');

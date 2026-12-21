@@ -101,7 +101,7 @@ SHOTS.push({ start: 18.53, end: 26.78, tr: 'whip', draw(ctx, lt, t) {
   drawJar(ctx, 790, 1575, 1.05, .04);
   drawStick(ctx, C(YOU, { x: 320, y: 1575, s: 510, headTilt: .18, face: { eyes: 'half', mouth: 'frown', look: [.8, .3] } }));
   // future self: faded grey-blue figure fading in at right distance
-  const fa = kf(lt, [[2.2, 0], [4.5, .55, easeInOut]]);
+  const fa = kf(lt, [[2.2, 0], [4.5, .55, easeOut]]);
   if (fa > 0) { ctx.save(); ctx.globalAlpha = fa; drawStick(ctx, C(FUTURE, { x: 820, y: 1560, s: 440, sil: '#7a8ba8', face: { eyes: 'normal', mouth: 'frown', look: [-.8, .2] } })); ctx.restore(); }
   popText(ctx, 'NOTHING LEFT', 400, 450, 76, .4, lt, '#e0392f');
   popText(ctx, 'FUTURE YOU: $0', 700, 560, 56, 4.2, lt, '#7a8ba8');

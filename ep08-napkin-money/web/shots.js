@@ -78,7 +78,7 @@ SHOTS.push({ start: 8.29, end: 16.24, tr: 'cut', draw(ctx, lt, t) {
   drawCoconut(ctx, 210, 1180, 52);
   text(ctx, 'TOO HEAVY!', 210, 1080, 52, '#e0392f', INK, 8, 'Poppins', 700);
   const trav = clamp((lt - 1.2) / 4.5);
-  const nx = lerp(300, 790, easeInOut(trav));
+  const nx = lerp(300, 790, ease(trav));
   drawNapkin(ctx, nx, 1220 - Math.sin(trav * Math.PI) * 70, 230, 140, 'IOU');
   line(ctx, 300, 1130, 790, 1130, 5, 'rgba(34,28,34,.4)');
   popText(ctx, 'LIGHTER. TRUSTED.', 540, 450, 72, .3, lt, '#ffe14d');
