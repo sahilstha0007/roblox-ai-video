@@ -1,0 +1,8 @@
+{
+  "name": "ep06-coffee-rent",
+  "private": true,
+  "description": "the $5 coffee vs the big bills. (1080x1920).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

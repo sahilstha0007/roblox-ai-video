@@ -1,0 +1,8 @@
+{
+  "name": "ep07-look-rich",
+  "private": true,
+  "description": "paid-off quietly beats leased loudly. (1080x1920).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

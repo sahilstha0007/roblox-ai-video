@@ -1,0 +1,8 @@
+{
+  "name": "ep04-bank-run",
+  "private": true,
+  "description": "ten people, one small bank, and trust running out. (1080x1920).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

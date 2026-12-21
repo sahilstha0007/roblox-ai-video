@@ -1,0 +1,8 @@
+{
+  "name": "ep12-card-trap",
+  "private": true,
+  "description": "cash buyer vs minimum-payment buyer, same TV. (1080x1920).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}
