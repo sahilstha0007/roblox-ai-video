@@ -21,7 +21,10 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
     [ -n "$ids" ] && { node tools/render.js segments "$ids" > "seg/log$w.txt" 2>&1 & pids+=($!); }
   done
   for p in "${pids[@]}"; do wait "$p"; done
-  [ "$(ls seg/shot_??.mp4 | wc -l)" -eq "$N" ] || { echo "a shot failed to render, see seg/log*.txt"; exit 1; }
+  if [ "$(ls seg/shot_??.mp4 2>/dev/null | wc -l)" -ne "$N" ]; then
+    echo "== SEGMENT LOGS =="; for f in seg/log*.txt; do echo "--- $f"; cat "$f"; done
+    exit 1
+  fi
   for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt
   ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
 fi
