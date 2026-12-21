@@ -1,0 +1,8 @@
+{
+  "name": "stick-neighbours",
+  "private": true,
+  "description": "Stick-figure money fable #2: Two neighbours bought the same car. One got rich (1080x1920).",
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}
