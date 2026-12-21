@@ -20,7 +20,7 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
     ids=""; for ((i = w; i < N; i += WORKERS)); do ids="${ids:+$ids,}$i"; done
     [ -n "$ids" ] && { node tools/render.js segments "$ids" > "seg/log$w.txt" 2>&1 & pids+=($!); }
   done
-  for p in "${pids[@]}"; do wait "$p"; done
+  for p in "${pids[@]}"; do wait "$p" || true; done
   if [ "$(ls seg/shot_??.mp4 2>/dev/null | wc -l)" -ne "$N" ]; then
     echo "== SEGMENT LOGS =="; for f in seg/log*.txt; do echo "--- $f"; cat "$f"; done
     exit 1
